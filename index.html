@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marketing Intelligence Platform</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">MIP</div>
+      <nav>
+        <a href="#features">Fonctionnalités</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#memory">Mémoire</a>
+        <a href="#api">API</a>
+      </nav>
+      <button id="loginBtn" class="btn btn-secondary">Connexion</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="badge">Google Ads Intelligence SaaS</span>
+          <h1>Votre seconde mémoire marketing.</h1>
+          <p>
+            Centralisez vos campagnes, gardez l’historique de vos tests et
+            prenez de meilleures décisions avec une plateforme moderne et
+            rapide.
+          </p>
+          <div class="hero-actions">
+            <button
+              class="btn btn-primary"
+              onclick="scrollToSection('dashboard')"
+            >
+              Voir le dashboard
+            </button>
+            <button class="btn btn-outline" onclick="scrollToSection('api')">
+              Voir le backend
+            </button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="card-header">
+            <h2>Overview</h2>
+            <span class="status online">Synced</span>
+          </div>
+          <div class="kpis">
+            <div><strong>ROAS</strong><span>4.82</span></div>
+            <div><strong>CPA</strong><span>$18.40</span></div>
+            <div><strong>Spend</strong><span>$24.1K</span></div>
+            <div><strong>Conv.</strong><span>1,248</span></div>
+          </div>
+          <canvas id="trendChart" height="140"></canvas>
+        </div>
+      </section>
+
+      <section id="features" class="grid-section">
+        <h2>Fonctionnalités principales</h2>
+        <div class="grid">
+          <article class="panel">
+            <h3>Dashboard</h3>
+            <p>KPIs, graphiques et comparaisons de campagnes.</p>
+          </article>
+          <article class="panel">
+            <h3>Mémoire marketing</h3>
+            <p>
+              Enregistrez chaque expérience, ses résultats et les leçons
+              apprises.
+            </p>
+          </article>
+          <article class="panel">
+            <h3>Assistant décisionnel</h3>
+            <p>
+              Retrouvez les meilleures pratiques et évitez les erreurs répétées.
+            </p>
+          </article>
+          <article class="panel">
+            <h3>Collaboration</h3>
+            <p>Rôles, permissions, notes et commentaires d’équipe.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="dashboard" class="dashboard-section">
+        <div class="section-title">
+          <h2>Dashboard marketing</h2>
+          <select id="countryFilter">
+            <option value="all">Tous les pays</option>
+            <option value="DZ">Algérie</option>
+            <option value="FR">France</option>
+            <option value="MA">Maroc</option>
+          </select>
+        </div>
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>Campagne</th>
+                <th>Pays</th>
+                <th>Budget</th>
+                <th>ROAS</th>
+                <th>CPA</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody id="campaignTable">
+              <tr data-country="DZ">
+                <td>Perf Max DZ - Shoes</td>
+                <td>DZ</td>
+                <td>$4,500</td>
+                <td>5.1</td>
+                <td>$12.8</td>
+                <td><span class="pill success">Winner</span></td>
+              </tr>
+              <tr data-country="FR">
+                <td>Search FR - Brand</td>
+                <td>FR</td>
+                <td>$7,000</td>
+                <td>3.4</td>
+                <td>$21.2</td>
+                <td><span class="pill warning">Testing</span></td>
+              </tr>
+              <tr data-country="MA">
+                <td>PMAX MA - Accessories</td>
+                <td>MA</td>
+                <td>$2,200</td>
+                <td>2.1</td>
+                <td>$33.1</td>
+                <td><span class="pill danger">Fail</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="memory" class="memory-section">
+        <h2>Marketing memory</h2>
+        <div class="memory-list">
+          <div class="memory-item">
+            <strong>Créatif vidéo UGC</strong>
+            <p>
+              ROAS élevé sur audience froide, meilleure performance sur mobile.
+            </p>
+          </div>
+          <div class="memory-item">
+            <strong>Landing page vitesse lente</strong>
+            <p>CPA plus élevé de 27% pendant la semaine de test.</p>
+          </div>
+          <div class="memory-item">
+            <strong>Audience lookalike 2%</strong>
+            <p>Bonne conversion sur Algérie, faible volume mais coût stable.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="api" class="api-section">
+        <h2>Backend Node.js</h2>
+        <pre><code>POST /api/auth/login
+GET /api/campaigns
+POST /api/experiments
+GET /api/search?q=ROAS
+POST /api/reports/export</code></pre>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
